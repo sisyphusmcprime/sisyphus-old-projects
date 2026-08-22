@@ -26,7 +26,7 @@ class __game__:
                   'blue3': (92, 148, 132)
                  }
         
-        def transform(scalar, *object):
+        def transform(self, scalar, *object):
             for obj in object:
                 pygame.transform.scale_by(obj, scalar)
 
@@ -59,7 +59,7 @@ class __game__:
                 # * Just rendering...
                 self.img = pygame.image.load(pth).convert_alpha()
                 self.pos = pos
-                self.rect = self.img.get_rect(pos)
+                self.rect = self.img.get_rect()
 
                 return self.img, self.rect
 
@@ -107,7 +107,7 @@ class __game__:
 
                 def calcVal(self):
                     val = ((self.spos.x - (self.cenpos.x - (len / 2))) / len) * 100 # & percent = part / whole x 100; len(spos.x, min) / len * 100
-                    __game__.__ui__.__game__.__ui__.txt(val, (self.spos.x, self.spos.y + 10))
+                    __game__.__ui__.txt(val, (self.spos.x, self.spos.y + 10))
 
                     return val
                 
