@@ -51,17 +51,6 @@ class __game__:
                 self.rect = self.text.get_rect(center = pos)
 
                 return self.text, self.rect
-        
-
-        class img():
-
-            def __new__(self, pth, **pos):
-                # * Just rendering...
-                self.img = pygame.image.load(pth).convert_alpha()
-                self.pos = pos
-                self.rect = self.img.get_rect()
-
-                return self.img, self.rect
 
         #---------------#
 
@@ -233,7 +222,6 @@ class __game__:
             self.destroy()
 
 #-MY GOD; THE ACTUAL GAME!--------------------------------------------*#
-print("here")
 #-ASSETS-------#
 # ^ REPETITIVE PARTS
 # ? Class shortens
@@ -241,7 +229,7 @@ __ui__ = __game__.__ui__
 
 # ? File shortens
 imgFile = 'assets/img/'
-()
+
 # ^ MAIN GAME
 # ? Enemy
 enemy = pygame.sprite.Group()
@@ -253,13 +241,14 @@ player = pygame.sprite.GroupSingle()
 player.add(__game__.Player())
 
 # ? BG
-gnd, gndRect = __ui__.img('assets/img/bg/ground.png', bottom = (400, 200))
-sky, skyRect = __ui__.img('assets/img/bg/sky.png', top = (400, 400))
+gnd = pygame.image.load(imgFile + 'bg/ground.png').convert_alpha()
+gndRect = gnd.get_rect(topleft=(0, 300))
+
+sky = pygame.image.load(imgFile + 'bg/sky.png').convert_alpha()
+skyRect = sky.get_rect(topleft=(0, 0))              
 
 # ? SCORE 
 time = pygame.time.get_ticks() # TODO TEMP - MOVING TO MENU
-
-print("now here")
 
 # ^ GAMEMODES
 # ? Gamemodes
@@ -287,8 +276,6 @@ if __name__ == '__main__':
         if maingame and gameover == False:
             
             # ? LOADING THE BACKGROUND
-            print("bob")
-
             display.blit(gnd, gndRect)
             display.blit(sky, skyRect)
 
