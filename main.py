@@ -123,15 +123,18 @@ class __game__:
         playerAniIndex = 0
         playerAniIndexCheck = 0
 
-        playerIdle = [pygame.image.load('assets/img/player/player_idle1.png').convert_alpha(), pygame.image.load('assets/img/player/player_idle2.png').convert_alpha(), pygame.image.load('assets/img/player/player_idle2.png').convert_alpha()]
-        playerWalking = [pygame.image.load('assets/img/player/player_walk1.png').convert_alpha(), pygame.image.load('assets/img/player/player_walk2.png').convert_alpha(), pygame.image.load('assets/img/player/player_walk2.png').convert_alpha()]
-        playerJump = pygame.image.load('assets/img/player/player_jump.png').convert_alpha()
+        playerIdle = ['assets/img/player/player_idle1.png', 'assets/img/player/player_idle2.png', 'assets/img/player/player_idle2.png']
+        playerWalking = ['assets/img/player/player_walk1.png','assets/img/player/player_walk2.png','assets/img/player/player_walk2.png']
+        playerJump = 'assets/img/player/player_jump.png'
 
-        image = playerIdle[playerAniIndex] # * the idle frames are default
-        rect = image.get_rect(bottomleft = (50, 300))
 
         def __init__(self):
             super().__init__() # ? INIT
+
+            # Player image and rect
+            self.image = pygame.image.load(self.playerIdle[self.playerAniIndex]).convert_alpha() # * the idle frames are default
+            self.rect = self.image.get_rect(bottomleft=(50, 300))
+
             # * Jump values
             try:
                 self.jump = self.jumpPrevious
@@ -155,6 +158,7 @@ class __game__:
 
             if self.rect.colliderect(gndRect): 
                 self.jump = False
+                self.rect.bottom = 300
                 self.inc = 15
                 self.triggerAnimation('walking')
 
@@ -163,9 +167,9 @@ class __game__:
 
         # ? ANIMATION-RELATED
         def triggerAnimation(self, type):
-            if type == 'walking': self.image = self.playerWalking[self.playerAniIndex]
-            if type == 'jump': self.image = self.playerJump
-            if type == 'idle':  self.image = self.playerIdle[self.playerAniIndex]
+            if type == 'walking': self.image = pygame.image.load(self.playerWalking[self.playerAniIndex]).convert_alpha()
+            if type == 'jump': self.image = pygame.image.load(self.playerJump).convert_alpha()
+            if type == 'idle':  self.image = pygame.image.load(self.playerIdle[self.playerAniIndex]).convert_alpha()
 
         def animationState(self):
             if self.playerAniIndex > 1: 
@@ -202,9 +206,9 @@ class __game__:
                 self.image = self.snail[self.enemyIndex]
                 self.y = 300
             
-            self.rect = self.image.get_rect(bottomleft = (self.x, self.y))
+            self.rect = self.image.get_rect(bottomleft=(self.x, self.y))
             
-        def move(self): self.rect.x -= 5
+        def move(self): self.rect.x -= 2
 
         def animationState(self):
             if self.enemyIndex > 1: 
@@ -255,7 +259,7 @@ time = pygame.time.get_ticks() # TODO TEMP - MOVING TO MENU
 maingame = True
 gameover = False
 
-menu = True
+menu = False
 settings = False
 
 #-MAIN LOOP----#
@@ -291,7 +295,8 @@ if __name__ == '__main__':
             # * Calcs the time in-game
             scr = int(pygame.time.get_ticks() - time)
             scrMsg, scrMsgRect = __ui__.txt(f'Points: {scr}', (400, 50))
-
+            
+            display.blit(scrMsg, scrMsgRect)
 
         pygame.display.update()
         # ^ GAME OVER
