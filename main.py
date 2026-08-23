@@ -251,8 +251,9 @@ gndRect = gnd.get_rect(topleft=(0, 300))
 sky = pygame.image.load(imgFile + 'bg/sky.png').convert_alpha()
 skyRect = sky.get_rect(topleft=(0, 0))              
 
-# ? SCORE 
-time = pygame.time.get_ticks() # TODO TEMP - MOVING TO MENU
+# Clock
+clock = pygame.time.Clock()
+frames = 40
 
 # ^ GAMEMODES
 # ? Gamemodes
@@ -293,10 +294,11 @@ if __name__ == '__main__':
 
             # ? SCORE MESSAGE 
             # * Calcs the time in-game
-            scr = int(pygame.time.get_ticks() - time)
+            scr = int(pygame.time.get_ticks() / 1000)
             scrMsg, scrMsgRect = __ui__.txt(f'Points: {scr}', (400, 50))
             
             display.blit(scrMsg, scrMsgRect)
-
+        
+        clock.tick(frames)
         pygame.display.update()
         # ^ GAME OVER
