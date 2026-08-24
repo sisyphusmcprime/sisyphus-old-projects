@@ -1,0 +1,15 @@
+import random, time, os
+from random import randint
+def animationRun():
+	start = [" -", "--"]
+	man = [" O ", "/|/", " - ", "/ /"]
+	for i in range(len(man)):
+		starter = start[randint(0, len(start) - 1)]
+		part = man[i]
+		print("  ", starter, "-------------------------------------", part, flush = True)
+	time.sleep(1)
+	os.system('clear')
+if __name__ == "__main__":
+	for i in range(60):
+		animationRun()
+	
