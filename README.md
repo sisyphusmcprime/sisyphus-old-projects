@@ -1,13 +1,6 @@
-# My Old Projects
-Most of these projects are from 2021-2022, I've just uploaded them to Github so I don't lose them.
+# pinPythonScripts
+These two scripts are some very old code (around the same time as the volume code) that I wrote to crack a provided 4 digit pin.
 
-I've sorted everything by branch, so every branch is for a project. Most of the code is unfinished and buggy, but I've gotten it to a working state. The purpose is mainly just to preserve the code as it was when I stopped working on it, functionality comes second. If you want it exactly as it was before I fixed them, check the initial commits on every branch.
+The `naiveHackPin.py` code is the first one I made. It use a very simple algorithm of just iterating over every possible pin until it's cracked.
 
-## Running
-To run the code, there's a few libraries you need to install. Run these, in order, in every branch you want to see:
-
-```
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+The `enhhancedHackPin.py` code is the second one I made. It's a binary search algorithm that searches for the pin by taking the median of every number in the range of the pin (so from 0000 to 9999) and taking the median of the side that the PIN is on. Of course, it needs to know the PIN to work, but it was more a venture into a binary search algorithm than anything.
