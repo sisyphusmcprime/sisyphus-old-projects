@@ -2,7 +2,7 @@ import sys
 
 ###
 PIN = input(
-    "Give me your pin. Now. Or I will send Ozone to nibble a little of your ear. \n"
+        "Provide a 4 digit pin: \n"
 )
 pinLength = len(PIN)
 for i in range(10**pinLength):
@@ -24,7 +24,7 @@ for i in range(10**pinLength):
             possiblePIN,
             ". The cycles taken to find it were",
             i,
-            ". The number of locks on the iPad that would happen would be",
+            ". The number of locks on an iPad that would happen would be",
             i // 3,
             ". The minutes that it would take would be",
             breakUp * 15,

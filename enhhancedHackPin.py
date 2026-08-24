@@ -35,7 +35,7 @@ def binarySearchofPIN(minR, maxR):
 def main():
     global PIN
     PIN = input(
-        "Give the integer code at this time, or the canis major of this householdu will digest a million atoms of your hearing organ?\n"
+            "Provide a 4 digit pin: \n"
     )
     maxG = (10 ** len(PIN)) - 1
     minG = 0
