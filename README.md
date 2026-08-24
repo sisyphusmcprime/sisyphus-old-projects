@@ -1,13 +1,4 @@
-# My Old Projects
-Most of these projects are from 2021-2022, I've just uploaded them to Github so I don't lose them.
+# calcVolOfShape.py
+A very, VERY old script I made (i think one of the first) that takes the dimensions for 3 rectangular prisms in decimetres that are conjoined to form a container, an amount of water in liters, and calculates whether the water can fit exactly, doesn't entirely fill, or overfills the contianer. I made this 4-5 years ago, it's so old that I didn't have the need for any libraries. 
 
-I've sorted everything by branch, so every branch is for a project. Most of the code is unfinished and buggy, but I've gotten it to a working state. The purpose is mainly just to preserve the code as it was when I stopped working on it, functionality comes second. If you want it exactly as it was before I fixed them, check the initial commits on every branch.
-
-## Running
-To run the code, there's a few libraries you need to install. Run these, in order, in every branch you want to see:
-
-```
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+The `main.py` is the new code I made. You can run it and it'll give you an input field to play around with the old functions I made. The `calcVolOfShape.py` code is entirely what I made 4-5 years ago though.
